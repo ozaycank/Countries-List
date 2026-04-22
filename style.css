@@ -1,0 +1,156 @@
+/* 1. Genel Sıfırlama ve Font Ayarları */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5;
+    /* Sayfa geneli için daha soft bir gri */
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+/* 2. Ana Konteyner */
+.container {
+    max-width: 100%;
+    width: 95%;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    /* Header resminin köşelerinin taşmaması için */
+}
+
+/* 3. Üst Kısım (Header + Search) - Arka Plan Burada */
+header {
+    padding: 60px 20px;
+    text-align: center;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2)),
+        url('./images/globe-2.jpg');
+    background-size: cover;
+    background-position: center;
+    border-bottom: 1px solid #eee;
+}
+
+h1 {
+    color: #222;
+    font-size: 2.8em;
+    letter-spacing: -1px;
+    margin-bottom: 10px;
+}
+
+.total-countries {
+    font-size: 1.1em;
+    color: #555;
+    font-weight: 500;
+}
+
+#totalCount {
+    color: #28a745;
+    font-weight: bold;
+}
+
+/* 4. Kontroller ve Arama Alanı */
+.search-section {
+    padding: 30px;
+    background-color: #fff;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+button {
+    padding: 10px 22px;
+    font-size: 0.9em;
+    font-weight: 600;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    cursor: pointer;
+    background-color: #fff;
+    color: #555;
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    background-color: #f8f9fa;
+    border-color: #bbb;
+}
+
+button.active {
+    background-color: #28a745;
+    color: white;
+    border-color: #28a745;
+}
+
+/* 5. Arama Çubuğu Tasarımı */
+.search-wrapper {
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.search-icon {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #ffa500;
+}
+
+.search-bar {
+    width: 100%;
+    padding: 14px 20px 14px 50px;
+    font-size: 16px;
+    border: 2px solid #eee;
+    border-radius: 30px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.search-bar:focus {
+    border-color: #ffa500;
+    box-shadow: 0 0 8px rgba(255, 165, 0, 0.1);
+}
+
+/* 6. Ülke Listesi (Grid) */
+.countries-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+    padding: 30px;
+    background-color: #fff;
+}
+
+.country-item {
+    aspect-ratio: 1 / 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+    color: white;
+    text-transform: uppercase;
+    font-size: 0.85em;
+    /* Kartların içine küçük bir harita efekti */
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url('./images/map_image.jpg');
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.country-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+}
